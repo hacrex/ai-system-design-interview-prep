@@ -1,0 +1,25 @@
+flowchart TD
+    U[Customer Web / Mobile] --> EDGE[WAF and API Gateway]
+    EDGE --> AUTH[Identity and Session Validation]
+    AUTH --> ORCH[AI Orchestrator]
+
+    ORCH --> POLICY[Policy and Tool Authorization]
+    ORCH --> RETR[Retrieval Service]
+    ORCH --> MGW[Model Gateway]
+    ORCH --> STATE[(Conversation State)]
+
+    RETR --> SEARCH[Hybrid Search and Reranking]
+    SEARCH --> KB[(Approved Knowledge Index)]
+
+    POLICY --> TOOLS[Scoped Business API Adapters]
+    TOOLS --> CRM[CRM / Ticketing]
+    TOOLS --> ORDERS[Orders / Billing]
+
+    MGW --> MODEL[LLM Provider or Inference Service]
+    MODEL --> ORCH
+    ORCH --> GUARD[Output Validation and Guardrails]
+    GUARD --> U
+
+    ORCH -. telemetry .-> OBS[Metrics / Logs / Traces / Evaluations]
+    TOOLS -. audit events .-> OBS
+    RETR -. retrieval metrics .-> OBS
