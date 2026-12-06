@@ -1,0 +1,29 @@
+flowchart TD
+    SRC[Enterprise Sources] --> CONN[Connectors and Sync]
+    CONN --> Q[(Ingestion Queue)]
+    Q --> PARSE[Parse / OCR / Normalize]
+    PARSE --> CHUNK[Structure-Aware Chunking]
+    CHUNK --> EMB[Embedding Workers]
+    EMB --> WRITE[Index Writers]
+    WRITE --> VEC[(Vector Index)]
+    WRITE --> KW[(Keyword Index)]
+    WRITE --> META[(Metadata and ACL Store)]
+
+    APP[Applications] --> API[Retrieval API]
+    API --> AUTH[Auth and Tenant / ACL Filter]
+    AUTH --> PLAN[Query Planner]
+    PLAN --> VEC
+    PLAN --> KW
+    PLAN --> META
+    VEC --> FUSE[Fusion and Rerank]
+    KW --> FUSE
+    FUSE --> CTX[Context Builder with Citations]
+    CTX -->|results and citations| API
+
+    CTRL[Index Control Plane] --> WRITE
+    CTRL --> VEC
+    CTRL --> META
+
+    CONN -. sync status .-> OBS[Traces / Metrics / Evals]
+    WRITE -. indexing metrics .-> OBS
+    API -. query traces .-> OBS

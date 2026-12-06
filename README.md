@@ -15,8 +15,8 @@ A practical, open learning repository for AI System Design interviews and produc
 
 ### Phase 1 — AI Application Architecture
 1. [Design an Enterprise AI Customer Support Assistant](docs/01-enterprise-ai-support-assistant/README.md)
-2. Design a Production-Grade AI Agent
-3. Design a Scalable RAG Platform
+2. [Design a Production-Grade AI Agent](docs/02-production-grade-ai-agent/README.md)
+3. [Design a Scalable RAG Platform](docs/03-scalable-rag-platform/README.md)
 4. Design a Multi-Model AI Gateway
 5. Design a Multimodal AI Application
 
@@ -65,7 +65,17 @@ Each design should cover:
 │   ├── interview-framework.md
 │   ├── capacity-estimation.md
 │   ├── architecture-decision-record-template.md
-│   └── 01-enterprise-ai-support-assistant/
+│   ├── 01-enterprise-ai-support-assistant/
+│   │   ├── README.md
+│   │   ├── architecture.mmd
+│   │   ├── interview-questions.md
+│   │   └── failure-scenarios.md
+│   ├── 02-production-grade-ai-agent/
+│   │   ├── README.md
+│   │   ├── architecture.mmd
+│   │   ├── interview-questions.md
+│   │   └── failure-scenarios.md
+│   └── 03-scalable-rag-platform/
 │       ├── README.md
 │       ├── architecture.mmd
 │       ├── interview-questions.md
@@ -99,7 +109,7 @@ Each design should cover:
 
 ## Status
 
-This repository is a learning resource. The initial case study is a design exercise, not a certified reference architecture or a guarantee of performance, security, or cost.
+This repository is a learning resource. The initial case studies are design exercises, not certified reference architectures or guarantees of performance, security, or cost.
 
 ## Contributing
 

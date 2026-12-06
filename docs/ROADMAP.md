@@ -9,12 +9,12 @@ Design a support assistant that combines RAG for approved knowledge with live bu
 
 **Deep dives:** retrieval quality, tenant isolation, tool authorization, conversation state, human escalation, model gateway, cost per resolution.
 
-### 02. Production-Grade AI Agent
+### 02. [Production-Grade AI Agent](02-production-grade-ai-agent/README.md)
 Design a bounded agent that plans tasks, invokes tools, stores state, recovers from failures, and requests human approval for sensitive actions.
 
 **Deep dives:** durable workflows, checkpoints, idempotency, permissions, loop detection, tool sandboxing.
 
-### 03. Scalable RAG Platform
+### 03. [Scalable RAG Platform](03-scalable-rag-platform/README.md)
 Design document ingestion and retrieval for large collections of permissioned enterprise content.
 
 **Deep dives:** chunking, embeddings, hybrid search, reranking, index freshness, evaluation, deletion propagation.

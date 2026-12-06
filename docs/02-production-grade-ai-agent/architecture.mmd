@@ -1,0 +1,26 @@
+flowchart TD
+    TRIG[Alert / Chat / Schedule] --> ING[Ingress and Auth]
+    ING --> RUN[Durable Run Service]
+    RUN --> ORCH[Agent Orchestrator]
+    ORCH --> MGW[Model Gateway]
+    MGW --> MODEL[LLM Provider or Inference Service]
+
+    ORCH --> POLICY[Policy and Approval Service]
+    POLICY -->|read-only, auto-approved| TG[Tool Gateway]
+    POLICY -->|write action| UI[Human Approval UI]
+    UI -->|approve or deny| TG
+
+    TG --> TOOLS[Scoped Tool Adapters]
+    TOOLS --> SYS[Telemetry / Deploy / Tickets / Cloud APIs]
+    TOOLS -. tool results .-> ORCH
+
+    RUN <--> STATE[(Run State and Checkpoints)]
+    ORCH <--> STATE
+
+    TG --> AUDIT[(Append-Only Audit Log)]
+    POLICY --> AUDIT
+    UI --> AUDIT
+
+    RUN -. traces .-> OBS[Traces / Metrics / Evals]
+    ORCH -. decisions .-> OBS
+    TOOLS -. outcomes .-> OBS

@@ -15,6 +15,14 @@ Start with the [interview framework](interview-framework.md), practice with a ca
   - [Interview questions](01-enterprise-ai-support-assistant/interview-questions.md)
   - [Failure scenarios](01-enterprise-ai-support-assistant/failure-scenarios.md)
   - [Architecture source](01-enterprise-ai-support-assistant/architecture.mmd)
+- [02 — Production-Grade AI Agent](02-production-grade-ai-agent/README.md)
+  - [Interview questions](02-production-grade-ai-agent/interview-questions.md)
+  - [Failure scenarios](02-production-grade-ai-agent/failure-scenarios.md)
+  - [Architecture source](02-production-grade-ai-agent/architecture.mmd)
+- [03 — Scalable RAG Platform](03-scalable-rag-platform/README.md)
+  - [Interview questions](03-scalable-rag-platform/interview-questions.md)
+  - [Failure scenarios](03-scalable-rag-platform/failure-scenarios.md)
+  - [Architecture source](03-scalable-rag-platform/architecture.mmd)
 
 ## Templates and labs
 
