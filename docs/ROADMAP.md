@@ -1,10 +1,10 @@
 # 15-Part AI System Design Roadmap
 
-Each case study should include requirements, capacity planning, architecture, trade-offs, failure modes, security, observability, cost, and interview questions.
+Each case study should include requirements, capacity planning, architecture, trade-offs, failure modes, security, observability, cost, and interview questions. Start from the [case study template](../templates/case-study-template.md) and use the [interview framework](interview-framework.md) for structure.
 
 ## Phase 1 — AI Application Architecture
 
-### 01. Enterprise AI Customer Support Assistant
+### 01. [Enterprise AI Customer Support Assistant](01-enterprise-ai-support-assistant/README.md)
 Design a support assistant that combines RAG for approved knowledge with live business APIs for current order, billing, or subscription data.
 
 **Deep dives:** retrieval quality, tenant isolation, tool authorization, conversation state, human escalation, model gateway, cost per resolution.

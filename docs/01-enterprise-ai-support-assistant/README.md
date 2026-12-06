@@ -8,6 +8,18 @@ Design a customer support assistant that accepts natural-language questions, ans
 
 The assistant must not invent live order/payment data or bypass business authorization because a model requests it.
 
+### Scope
+
+In scope:
+- Answering support questions from approved knowledge and authorized customer data.
+- Read-only order, billing, and subscription lookups, plus policy-controlled actions such as rescheduling or refunds.
+- Escalating to a human agent with the relevant conversation context.
+
+Out of scope:
+- General-purpose chat unrelated to supported products.
+- Unbounded autonomous actions without customer confirmation or policy approval.
+- Training or fine-tuning foundation models.
+
 ## 1. Requirements
 
 ### Functional
@@ -35,7 +47,7 @@ Targets must be agreed with stakeholders and validated; example numbers are assu
 For practice, assume:
 - 100,000 conversations/day
 - 6 turns/conversation
-- 600,000 AI requests/day
+- 600,000 user requests/day
 - Peak-to-average factor: 10×
 - Average input: 1,500 tokens/request
 - Average output: 300 tokens/request
@@ -44,21 +56,55 @@ For practice, assume:
 
 Approximate average throughput:
 
-`600,000 / 86,400 ≈ 6.94 requests/second`
+`600,000 / 86,400 ≈ 6.94 user requests/second`
 
 Illustrative peak:
 
-`6.94 × 10 ≈ 69.4 requests/second`
+`6.94 × 10 ≈ 69.4 user requests/second`
 
 Daily token volume:
 - Input: 900 million tokens
 - Output: 180 million tokens
 
+Metadata storage: `600,000 turns/day × 2 KB ≈ 1.2 GB/day`, or about 108 GB over 90 days before indexes, replicas, backups, and message bodies.
+
+The 600,000 figure counts user turns, not model calls. A single turn may fan out to classification, embedding, reranking, and generation calls, so size the model gateway from measured call counts rather than turn counts alone.
+
 At 70 RPS and 3 seconds average time in system, Little's Law estimates about 210 in-flight requests. Validate all assumptions through load testing and provider/model benchmarks.
 
 ## 3. Architecture
 
-See [`architecture.mmd`](architecture.mmd) for the Mermaid diagram.
+Source: [`architecture.mmd`](architecture.mmd).
+
+```mermaid
+flowchart TD
+    U[Customer Web / Mobile] --> EDGE[WAF and API Gateway]
+    EDGE --> AUTH[Identity and Session Validation]
+    AUTH --> ORCH[AI Orchestrator]
+
+    ORCH --> POLICY[Policy and Tool Authorization]
+    ORCH --> RETR[Retrieval Service]
+    ORCH --> MGW[Model Gateway]
+    ORCH --> STATE[(Conversation State)]
+
+    RETR --> SEARCH[Hybrid Search and Reranking]
+    SEARCH --> KB[(Approved Knowledge Index)]
+
+    POLICY --> TOOLS[Scoped Business API Adapters]
+    TOOLS --> CRM[CRM / Ticketing]
+    TOOLS --> ORDERS[Orders / Billing]
+
+    MGW --> MODEL[LLM Provider or Inference Service]
+
+    ORCH --> GUARD[Output Validation and Guardrails]
+    GUARD --> U
+
+    ORCH -. telemetry .-> OBS[Metrics / Logs / Traces / Evaluations]
+    TOOLS -. audit events .-> OBS
+    RETR -. retrieval metrics .-> OBS
+```
+
+Retrieved content, model output, and external API responses are untrusted input. They inform the orchestrator but never authorize an action.
 
 Core components:
 1. WAF/API gateway: edge protection, authentication, quotas, rate limits.
@@ -159,3 +205,10 @@ Choose based on measured workload and requirements, not trend or familiarity alo
 ## Interview takeaway
 
 **Let the AI interpret and generate. Let trusted services authorize, validate, and execute. Let observability prove whether the system works.**
+
+## References
+
+- OWASP Top 10 for LLM Applications — https://genai.owasp.org/llm-top-10/
+- NIST AI Risk Management Framework — https://www.nist.gov/itl/ai-risk-management-framework
+- Google SRE Book — https://sre.google/sre-book/table-of-contents/
+- Mermaid documentation — https://mermaid.js.org/

@@ -61,11 +61,11 @@ State why the design meets the requirements, what it deliberately does not optim
 ## Evaluation rubric (100 points)
 - Requirements and assumptions: 15
 - Architecture and data flow: 20
-- Capacity reasoning: 15
+- Capacity and cost reasoning: 15
 - Trade-offs and bottlenecks: 15
 - Reliability and recovery: 10
 - Security and privacy: 10
-- AI quality/evaluation: 10
-- Communication: 5
+- AI quality and evaluation: 10
+- Communication and prioritization: 5
 
 A strong answer is explicit about uncertainty and explains decisions. Naming many technologies is not a substitute for reasoning.

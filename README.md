@@ -34,7 +34,7 @@ A practical, open learning repository for AI System Design interviews and produc
 14. Design FinOps for AI Infrastructure
 15. Design an Enterprise AI Platform from Zero to Production
 
-See the [complete roadmap](docs/ROADMAP.md).
+See the [complete roadmap](docs/ROADMAP.md), or browse the [documentation index](docs/README.md) for guides, templates, and case studies.
 
 ## What each case study includes
 
@@ -59,8 +59,8 @@ Each design should cover:
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-├── ROADMAP.md
 ├── docs/
+│   ├── README.md
 │   ├── ROADMAP.md
 │   ├── interview-framework.md
 │   ├── capacity-estimation.md
